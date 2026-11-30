@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureWatch | Brute Force Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">S</div><div><b>SecureWatch</b><small>SECURITY MONITOR</small></div></div>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav active" href="/">▦ <span>Overview</span></a>
+        <div class="live-state"><i></i> Live log polling</div>
+        <div class="side-bottom">
+            <p class="nav-label">DETECTION RULE</p>
+            <b id="side-rule">5 failed attempts</b>
+            <p>within <span id="side-window">60</span> seconds</p>
+            <small>Educational local monitoring. This application does not block IP addresses.</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div><p class="eyebrow">SECURITY OPERATIONS / OVERVIEW</p><h1>Brute Force Detection</h1>
+                <p class="muted">Monitor authentication activity, investigate alerts and export reports.</p></div>
+            <div class="header-right"><span class="live-badge"><i></i> Monitoring active</span><span class="updated" id="updated">Waiting for data...</span></div>
+        </header>
+
+        <section class="stats">
+            <article class="stat"><div class="stat-label">Total attempts <span class="symbol blue">↗</span></div><strong id="total">--</strong><small>Events in monitored log</small></article>
+            <article class="stat"><div class="stat-label">Successful logins <span class="symbol green">✓</span></div><strong id="successful">--</strong><small>Authenticated events</small></article>
+            <article class="stat"><div class="stat-label">Failed logins <span class="symbol amber">!</span></div><strong id="failed">--</strong><small>Unsuccessful events</small></article>
+            <article class="stat"><div class="stat-label">Suspicious IPs <span class="symbol red">⌁</span></div><strong id="suspicious">--</strong><small>IPs meeting detection rule</small></article>
+        </section>
+
+        <section class="middle">
+            <article class="panel chart-panel">
+                <div class="panel-title"><div><h2>Login activity</h2><p>Events grouped by minute in the log</p></div><div class="legend"><i class="failed-key"></i> Failed <i class="success-key"></i> Successful</div></div>
+                <div id="chart" class="chart"><p class="empty">Loading activity...</p></div>
+            </article>
+            <article class="panel rule-panel">
+                <div class="panel-title"><div><h2>Detection logic</h2><p>Current monitoring rule</p></div></div>
+                <strong class="rule-number" id="rule-number">5</strong>
+                <p class="rule-description">failed attempts from the same IP within the configured time window trigger an alert.</p>
+                <div class="rule-line"></div>
+                <div class="rule-row"><span>Threshold</span><b id="rule-threshold">5 attempts</b></div>
+                <div class="rule-row"><span>Time window</span><b id="rule-time">60 seconds</b></div>
+                <div class="rule-row"><span>Response</span><b class="red-text">Generate alert</b></div>
+            </article>
+        </section>
+
+        <section class="panel alerts">
+            <div class="panel-title alert-heading"><div><h2>Security alerts</h2><p>Search, filter and export detected suspicious activity</p></div><a class="export" id="export-link" href="/export/alerts.csv">↓ Export CSV</a></div>
+            <div class="filters">
+                <label class="search">⌕ <input id="search" type="search" placeholder="Search IP address or username"></label>
+                <select id="status-filter" aria-label="Filter by status"><option value="ALL">All statuses</option><option value="SUSPICIOUS">Suspicious</option></select>
+                <input id="date-filter" type="date" aria-label="Filter by date">
+                <button id="clear-filters" class="clear-btn">Clear filters</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>IP ADDRESS</th><th>USERNAME</th><th>ATTEMPTS</th><th>DETECTED AT</th><th>STATUS</th></tr></thead>
+                <tbody id="alerts-body"><tr><td colspan="5" class="empty">Loading alerts...</td></tr></tbody></table></div>
+            <div class="table-foot" id="alert-count">0 alerts</div>
+        </section>
+
+        <section class="panel recent">
+            <div class="panel-title"><div><h2>Recent login events</h2><p>Latest events read from the log file</p></div><span class="tiny-note">Refreshes every 5 seconds</span></div>
+            <div class="table-wrap"><table><thead><tr><th>TIME</th><th>IP ADDRESS</th><th>USERNAME</th><th>RESULT</th></tr></thead>
+                <tbody id="events-body"><tr><td colspan="4" class="empty">Loading events...</td></tr></tbody></table></div>
+        </section>
+        <div class="toast" id="toast" role="status"></div>
+        <footer>SecureWatch educational project <span>•</span> Local CSV log source <span>•</span> No automatic IP blocking</footer>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
